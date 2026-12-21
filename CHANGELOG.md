@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.2.1 - 2026-12-21
+
+- El proyecto hereda las versiones de Logback, Checkstyle y Versions Maven Plugin de jarios-parent:3.0.1. Se mantienen la API y el formato de los datos. [Notas de 7.2.1](docs/releases/7.2.1.md).
+
 ## 7.2.0 - 2026-12-21
 
 - Migración a `jarios-parent:3.0.0` y Maven 3.10.3 mediante el wrapper. La compilación requiere Maven 3.10.0 o posterior y Java 21.

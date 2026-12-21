@@ -2,7 +2,7 @@
 
 Biblioteca Java para proteger textos mediante cifrado autenticado, con claves proporcionadas por la aplicación consumidora y compatibilidad de lectura con datos cifrados mediante versiones anteriores.
 
-**Artefacto Maven:** `local.jarios:encrypt-helper:7.2.0`
+**Artefacto Maven:** `local.jarios:encrypt-helper:7.2.1`
 
 **Repositorio:** [contratacionmalaga/encrypt_helper](https://github.com/contratacionmalaga/encrypt_helper)
 
@@ -10,9 +10,9 @@ Biblioteca Java para proteger textos mediante cifrado autenticado, con claves pr
 
 | Característica | Configuración |
 |---|---|
-| Versión del proyecto | **7.2.0** |
+| Versión del proyecto | **7.2.1** |
 | Tipo de artefacto | Biblioteca `jar` |
-| Parent Maven | `local.jarios:jarios-parent:3.0.0` |
+| Parent Maven | `local.jarios:jarios-parent:3.0.1` |
 | Java de referencia y compilación | **21** |
 | Maven mínimo configurado en el parent | **3.10.0** |
 | Maven distribuido mediante Wrapper | **3.10.3** |
@@ -21,7 +21,7 @@ Biblioteca Java para proteger textos mediante cifrado autenticado, con claves pr
 | Formato de los nuevos cifrados | `EH2(...)` |
 | Destino de publicación configurado | GitHub Packages |
 
-La [versión 7.2.0](docs/releases/7.2.0.md) adopta `jarios-parent:3.0.0` y mantiene Java 21 y la API pública. Se conserva el formato `EH2(...)` y la lectura de datos anteriores.
+La [versión 7.2.1](docs/releases/7.2.1.md) adopta `jarios-parent:3.0.1` y mantiene Java 21 y la API pública. Se conserva el formato `EH2(...)` y la lectura de datos anteriores.
 
 ## Alcance y funcionamiento
 
@@ -41,11 +41,11 @@ Declare la dependencia en el POM de la aplicación consumidora:
 <dependency>
   <groupId>local.jarios</groupId>
   <artifactId>encrypt-helper</artifactId>
-  <version>7.2.0</version>
+  <version>7.2.1</version>
 </dependency>
 ```
 
-Con `jarios-parent:3.0.0`, declare la versión de `encrypt-helper` en la dependencia o en el `dependencyManagement` de la aplicación.
+Con `jarios-parent:3.0.1`, declare la versión de `encrypt-helper` en la dependencia o en el `dependencyManagement` de la aplicación.
 
 ### Acceso a GitHub Packages
 
@@ -206,7 +206,7 @@ El registro se realiza mediante SLF4J. La biblioteca registra mensajes de éxito
 
 ## Dependencias
 
-Las versiones se heredan de `jarios-parent:3.0.0`, salvo Logback, que se fija en el POM de la biblioteca.
+Las versiones se heredan de `jarios-parent:3.0.1`.
 
 | Dependencia | Versión | Ámbito | Finalidad |
 |---|---|---|---|
@@ -232,14 +232,14 @@ Desde la raíz del repositorio, con `JAVA_HOME` apuntando al JDK:
 
 En Linux y macOS puede ser necesario ejecutar `chmod +x mvnw`. El primer uso del Wrapper puede descargar Maven y las dependencias.
 
-El POM referencia `../jarios-parent/pom.xml`, pero el parent debe corresponder a la versión declarada, **3.0.0**. Si el proyecto vecino contiene otra versión, Maven debe resolver la versión requerida desde el repositorio local o remoto.
+El POM referencia `../jarios-parent/pom.xml`, pero el parent debe corresponder a la versión declarada, **3.0.1**. Si el proyecto vecino contiene otra versión, Maven debe resolver la versión requerida desde el repositorio local o remoto.
 
 El proceso de construcción genera en `target/` el JAR de la biblioteca y los artefactos de fuentes y Javadoc:
 
 ```text
-encrypt-helper-7.2.0.jar
-encrypt-helper-7.2.0-sources.jar
-encrypt-helper-7.2.0-javadoc.jar
+encrypt-helper-7.2.1.jar
+encrypt-helper-7.2.1-sources.jar
+encrypt-helper-7.2.1-javadoc.jar
 ```
 
 Las pruebas incluidas cubren el cifrado y descifrado con ambas modalidades de clave, entradas vacías y nulas, rechazo de claves inválidas, fallo con clave incorrecta y lectura de cifrados legados, además de las utilidades de validación de cadenas.
@@ -311,7 +311,7 @@ El archivo actual de Dependabot no declara registros Maven privados. Si necesita
 - [Decisión criptográfica de agosto de 2026](docs/auditorias/decision-criptografia-2026-08-12.md).
 - [Auditoría inicial de mayo de 2026](doc/auditoria/2026_05_09/auditoria-proyecto.md).
 
-Mantenga este README y el historial de cambios sincronizados con el POM, la API y los workflows. Las notas de la versión 7.2.0 describen las actualizaciones de herramientas y documentación.
+Mantenga este README y el historial de cambios sincronizados con el POM, la API y los workflows. Las notas de la versión 7.2.1 describen la actualización del parent.
 
 ## Licencia
 
