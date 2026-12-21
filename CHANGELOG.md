@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.2.0 - 2026-12-21
+
+- Migración a `jarios-parent:3.0.0` y Maven 3.10.3 mediante el wrapper. La compilación requiere Maven 3.10.0 o posterior y Java 21.
+- Actualización de Logback para pruebas y de las herramientas de construcción y calidad.
+- Se mantienen la API, el formato `EH2(...)` y la compatibilidad de lectura. [Notas de 7.2.0](docs/releases/7.2.0.md).
+
 ## 7.1.0 - 2026-09-26
 
 ### Construcción y calidad

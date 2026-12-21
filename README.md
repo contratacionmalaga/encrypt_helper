@@ -2,7 +2,7 @@
 
 Biblioteca Java para proteger textos mediante cifrado autenticado, con claves proporcionadas por la aplicación consumidora y compatibilidad de lectura con datos cifrados mediante versiones anteriores.
 
-**Artefacto Maven:** `local.jarios:encrypt-helper:7.1.0`
+**Artefacto Maven:** `local.jarios:encrypt-helper:7.2.0`
 
 **Repositorio:** [contratacionmalaga/encrypt_helper](https://github.com/contratacionmalaga/encrypt_helper)
 
@@ -10,20 +10,18 @@ Biblioteca Java para proteger textos mediante cifrado autenticado, con claves pr
 
 | Característica | Configuración |
 |---|---|
-| Versión del proyecto | **7.1.0** |
+| Versión del proyecto | **7.2.0** |
 | Tipo de artefacto | Biblioteca `jar` |
-| Parent Maven | `local.jarios:jarios-parent:1.0.15` |
+| Parent Maven | `local.jarios:jarios-parent:3.0.0` |
 | Java de referencia y compilación | **21** |
-| Maven mínimo configurado en el parent | **3.9.16** |
-| Maven distribuido mediante Wrapper | **3.9.16** |
+| Maven mínimo configurado en el parent | **3.10.0** |
+| Maven distribuido mediante Wrapper | **3.10.3** |
 | Maven Wrapper | **3.3.4** |
 | Codificación del texto | UTF-8 |
 | Formato de los nuevos cifrados | `EH2(...)` |
 | Destino de publicación configurado | GitHub Packages |
 
-La versión **7.1.0** adopta `jarios-parent:1.0.15`, actualiza las herramientas de construcción y calidad y utiliza `actions/setup-java@v6.0.1`. Mantiene la API y el formato criptográfico existentes. Su disponibilidad en GitHub Packages depende de la publicación.
-
-El inventario de dependencias y herramientas corresponde al parent **1.0.15** declarado actualmente. Las versiones de otras revisiones del parent no se incorporan automáticamente.
+La [versión 7.2.0](docs/releases/7.2.0.md) adopta `jarios-parent:3.0.0` y mantiene Java 21 y la API pública. Se conserva el formato `EH2(...)` y la lectura de datos anteriores.
 
 ## Alcance y funcionamiento
 
@@ -35,7 +33,7 @@ Es una biblioteca para integrar en aplicaciones Java. No incorpora una interfaz 
 
 ## Requisitos e integración Maven
 
-Se necesita Java 21 o un entorno compatible. Para compilar el proyecto se requiere un JDK y Maven 3.9.16 o superior; el Wrapper incluido proporciona esa versión de Maven.
+Se necesita Java 21 o un entorno compatible. Para compilar el proyecto se requiere un JDK y Maven 3.10.0 o superior. El Wrapper incluye Maven 3.10.3.
 
 Declare la dependencia en el POM de la aplicación consumidora:
 
@@ -43,11 +41,11 @@ Declare la dependencia en el POM de la aplicación consumidora:
 <dependency>
   <groupId>local.jarios</groupId>
   <artifactId>encrypt-helper</artifactId>
-  <version>7.1.0</version>
+  <version>7.2.0</version>
 </dependency>
 ```
 
-Si el parent de la aplicación ya gestiona esta dependencia, puede omitir `<version>` y utilizar la versión gestionada por dicho parent. `jarios-parent:1.0.15` todavía gestiona `encrypt-helper:7.0.5`; para consumir **7.1.0** con ese parent, mantenga la versión explícita del ejemplo o sobrescriba la propiedad `encrypt-helper.version` en la aplicación.
+Con `jarios-parent:3.0.0`, declare la versión de `encrypt-helper` en la dependencia o en el `dependencyManagement` de la aplicación.
 
 ### Acceso a GitHub Packages
 
@@ -208,13 +206,13 @@ El registro se realiza mediante SLF4J. La biblioteca registra mensajes de éxito
 
 ## Dependencias
 
-Versiones gestionadas por el parent `jarios-parent:1.0.15` para las dependencias declaradas en este proyecto:
+Las versiones se heredan de `jarios-parent:3.0.0`, salvo Logback, que se fija en el POM de la biblioteca.
 
 | Dependencia | Versión | Ámbito | Finalidad |
 |---|---|---|---|
 | `org.slf4j:slf4j-api` | 2.0.20 | `compile` | API de logging. |
 | `org.jasypt:jasypt` | 1.9.3 | `compile` | Descifrado del formato legado. |
-| `ch.qos.logback:logback-classic` | 1.6.4 | `test` | Logging durante las pruebas. |
+| `ch.qos.logback:logback-classic` | 1.6.10 | `test` | Logging durante las pruebas. |
 | `org.junit.jupiter:junit-jupiter` | 6.1.3 | `test` | Ejecución de pruebas unitarias. |
 | `org.assertj:assertj-core` | 3.27.7 | `test` | Aserciones de las pruebas. |
 
@@ -234,14 +232,14 @@ Desde la raíz del repositorio, con `JAVA_HOME` apuntando al JDK:
 
 En Linux y macOS puede ser necesario ejecutar `chmod +x mvnw`. El primer uso del Wrapper puede descargar Maven y las dependencias.
 
-El POM referencia `../jarios-parent/pom.xml`, pero el parent debe corresponder a la versión declarada, **1.0.15**. Si el proyecto vecino contiene otra versión, Maven debe resolver la versión requerida desde el repositorio local o remoto.
+El POM referencia `../jarios-parent/pom.xml`, pero el parent debe corresponder a la versión declarada, **3.0.0**. Si el proyecto vecino contiene otra versión, Maven debe resolver la versión requerida desde el repositorio local o remoto.
 
 El proceso de construcción genera en `target/` el JAR de la biblioteca y los artefactos de fuentes y Javadoc:
 
 ```text
-encrypt-helper-7.1.0.jar
-encrypt-helper-7.1.0-sources.jar
-encrypt-helper-7.1.0-javadoc.jar
+encrypt-helper-7.2.0.jar
+encrypt-helper-7.2.0-sources.jar
+encrypt-helper-7.2.0-javadoc.jar
 ```
 
 Las pruebas incluidas cubren el cifrado y descifrado con ambas modalidades de clave, entradas vacías y nulas, rechazo de claves inválidas, fallo con clave incorrecta y lectura de cifrados legados, además de las utilidades de validación de cadenas.
@@ -250,23 +248,23 @@ Las pruebas incluidas cubren el cifrado y descifrado con ambas modalidades de cl
 
 | Herramienta | Versión configurada | Uso |
 |---|---|---|
-| Maven Enforcer Plugin | 3.6.3 | Requisitos de Java y Maven. |
+| Maven Enforcer Plugin | 3.7.0 | Requisitos de Java y Maven. |
 | Maven Compiler Plugin | 3.16.0 | Compilación para Java 21. |
-| Maven Surefire Plugin | 3.6.0 | Pruebas unitarias. |
+| Maven Surefire Plugin | 3.7.0 | Pruebas unitarias. |
 | Maven Clean Plugin | 3.5.0 | Limpieza de la construcción. |
 | Maven JAR Plugin | 3.5.1 | Empaquetado de la biblioteca. |
 | Maven Source Plugin | 3.4.0 | Artefacto de fuentes. |
 | Maven Javadoc Plugin | 3.12.0 | Artefacto Javadoc. |
 | Maven Dependency Plugin | 3.11.0 | Inspección de dependencias. |
-| Versions Maven Plugin | 2.22.0 | Revisión de versiones. |
-| Spotless Maven Plugin | 3.10.3 | Comprobación de formato en `quality`. |
+| Versions Maven Plugin | 2.26.0 | Revisión de versiones. |
+| Spotless Maven Plugin | 3.12.0 | Comprobación de formato en `quality`. |
 | Google Java Format | 1.36.1 | Formateador utilizado por Spotless. |
 | Maven Checkstyle Plugin | 3.6.0 | Reglas de estilo en `quality`. |
-| Checkstyle | 14.1.0 | Motor de reglas `google_checks.xml`. |
-| SpotBugs Maven Plugin | 4.10.4.1 | Análisis estático en `quality`. |
-| OWASP Dependency-Check | 13.0.0 | Análisis de dependencias mediante invocación explícita. |
+| Checkstyle | 14.5.0 | Motor de reglas `google_checks.xml`. |
+| SpotBugs Maven Plugin | 4.10.5.0 | Análisis estático en `quality`. |
+| OWASP Dependency-Check | 13.1.0 | Análisis de dependencias mediante invocación explícita. |
 
-La tabla recoge las herramientas relevantes de este proyecto con versiones fijadas en el parent. El perfil `quality` comprueba formato, estilo y análisis estático; Checkstyle está configurado para bloquear la construcción ante infracciones. OWASP Dependency-Check se ejecuta por separado de `verify`.
+El POM local fija Checkstyle y Versions Maven Plugin. Las demás herramientas heredan la versión del parent. El perfil `quality` comprueba formato, estilo y análisis estático; Checkstyle está configurado para bloquear la construcción ante infracciones. OWASP Dependency-Check se ejecuta por separado de `verify`.
 
 ## Automatización y publicación
 
@@ -277,7 +275,7 @@ La tabla recoge las herramientas relevantes de este proyecto con versiones fijad
 | Dependency Check | Lunes a las 04:10 UTC; ejecución manual | Análisis OWASP y conservación del informe generado. |
 | Release Package | Tags `v*`; ejecución manual con `release_tag` | Verificación, publicación Maven y creación de release con JAR adjuntos. |
 
-El workflow de publicación exige que la versión del tag coincida con el POM. Para publicar esta versión, utilice el tag `v7.1.0` y asegúrese de que el parent `1.0.15` está disponible para los consumidores. Publicar requiere acceso de escritura a los paquetes y al repositorio.
+El tag de publicación debe coincidir con la versión del POM. Antes de publicar, compruebe que el parent esté disponible para los consumidores y que el workflow tenga permisos de escritura en el repositorio y en GitHub Packages.
 
 Los workflows emplean `PACKAGES_TOKEN` o, como alternativa configurada, `GITHUB_TOKEN` para leer paquetes; este último debe disponer de acceso a los paquetes necesarios. El análisis OWASP toma `NVD_API_KEY` de los secretos configurados.
 
@@ -313,7 +311,7 @@ El archivo actual de Dependabot no declara registros Maven privados. Si necesita
 - [Decisión criptográfica de agosto de 2026](docs/auditorias/decision-criptografia-2026-08-12.md).
 - [Auditoría inicial de mayo de 2026](doc/auditoria/2026_05_09/auditoria-proyecto.md).
 
-Mantenga este README y el historial de cambios sincronizados con el POM, la API y los workflows. Las notas de la versión 7.1.0 describen las actualizaciones de herramientas y documentación.
+Mantenga este README y el historial de cambios sincronizados con el POM, la API y los workflows. Las notas de la versión 7.2.0 describen las actualizaciones de herramientas y documentación.
 
 ## Licencia
 
