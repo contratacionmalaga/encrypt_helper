@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.2.2 - 2026-12-27
+
+- Se adopta `jarios-parent:3.1.0` con Google Java Format 2.0.0. Se mantienen la API y el formato `EH2(...)`.
+- Se actualizan las acciones de preparación de Java y de carga de artefactos. [Notas de 7.2.2](docs/releases/7.2.2.md).
+
 ## 7.2.1 - 2026-12-21
 
 - El proyecto hereda las versiones de Logback, Checkstyle y Versions Maven Plugin de jarios-parent:3.0.1. Se mantienen la API y el formato de los datos. [Notas de 7.2.1](docs/releases/7.2.1.md).
